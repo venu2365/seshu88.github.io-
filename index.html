@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attada Seshu - Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#FFFFFF', // Clean white background
+            surface: '#FFF5F7', // Soft blush off-white for cards
+            primary: '#4A2A2A', // Dark warm brown text
+            secondary: '#8B5A5A', // Medium rose text
+            borderCore: '#FCE7F3', // Light pink borders
+            brand: '#E11D48' // Rose/Pink accent
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      /* Floral warm white */
+      background-image: linear-gradient(to right bottom, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1490750967868-88cb44cb2753?q=80&w=2564&auto=format&fit=crop');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #4A2A2A;
+      overflow-x: hidden;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-100 {
+      animation-delay: 100ms;
+    }
+
+    .delay-200 {
+      animation-delay: 200ms;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #FFF0F5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #FBCFE8;
+      border-radius: 0;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F472B6;
+    }
+  </style>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const useScrollReveal = () => {
+      const ref = useRef(null);
+      useEffect(() => {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-12');
+            observer.unobserve(entry.target);
+          }
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        if (ref.current) observer.observe(ref.current);
+        return () => { if (ref.current) observer.unobserve(ref.current) };
+      }, []);
+      return ref;
+    };
+
+    const Navbar = () => {
+      const [scrolled, setScrolled] = useState(false);
+      useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 50);
+        window.addEventListener('scroll', onScroll);
+        return () => window.removeEventListener('scroll', onScroll);
+      }, []);
+
+      return (
+        <nav className={`fixed w-full z-50 transition-all duration-300 border-b ${scrolled ? 'bg-background/95 backdrop-blur-md py-4 border-borderCore shadow-lg' : 'bg-transparent py-6 border-transparent'}`}>
+          <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#home" className="text-xl font-bold tracking-tight text-primary uppercase hidden lg:block">Attada Seshu</a>
+            <div className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold text-secondary mx-auto lg:mx-0">
+              <a href="#home" className="text-brand transition-colors">Home</a>
+              <a href="#about" className="hover:text-brand transition-colors">About Me</a>
+              <a href="#skills" className="hover:text-brand transition-colors">Skills</a>
+              <a href="#projects" className="hover:text-brand transition-colors">Projects</a>
+              <a href="#training" className="hover:text-brand transition-colors">Training</a>
+              <a href="#education" className="hover:text-brand transition-colors">Education</a>
+              <a href="#certificates" className="hover:text-brand transition-colors">Certificates</a>
+              <a href="#contact" className="border border-brand text-brand px-5 py-2 rounded-full hover:bg-brand hover:text-white transition-all ml-2">Contact</a>
+            </div>
+          </div>
+        </nav>
+      );
+    };
+
+    const Hero = () => (
+      <section id="home" className="min-h-screen flex items-center max-w-6xl mx-auto px-6 relative pt-20">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center w-full">
+          <div className="order-2 md:order-1 flex flex-col items-start mt-8 md:mt-0">
+            <div className="fade-in relative z-10 border-l-[3px] border-primary pl-6 mb-8">
+              <p className="text-secondary tracking-widest uppercase text-xs mb-4 font-semibold">
+                Data Analyst / ML Engineer
+              </p>
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-primary leading-tight">
+                Building data-driven <br /><span className="text-secondary">solutions.</span>
+              </h1>
+            </div>
+            <p className="fade-in delay-100 relative z-10 text-lg text-secondary max-w-lg mb-10 leading-relaxed">
+              I specialize in Python, SQL, and Machine Learning. I help businesses process complex datasets, calculate ROI, and build predictive models to uncover actionable insights.
+            </p>
+            <div className="fade-in delay-200 relative z-10 flex flex-wrap gap-4 items-center">
+              <a href="#projects" className="px-6 py-3 bg-primary text-background font-semibold rounded-sm hover:-translate-y-0.5 transition-transform duration-300">View Projects</a>
+              <a href="Attada_Seshu_Resume.pdf" download className="px-5 py-3 border border-borderCore text-primary font-semibold rounded-sm hover:bg-surface transition-all duration-300 flex items-center gap-2">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Resume
+              </a>
+              <div className="flex items-center gap-4 mt-4 lg:mt-0 lg:ml-2 border-l-0 lg:border-l border-borderCore pl-0 lg:pl-6 py-1">
+                <a href="https://www.linkedin.com/in/seshu-attada/" target="_blank" title="LinkedIn" className="text-secondary hover:text-primary transition-colors duration-300">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+                </a>
+                <a href="https://github.com/venu2365" target="_blank" title="GitHub" className="text-secondary hover:text-primary transition-colors duration-300">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
+                </a>
+                <a href="mailto:venuattada3@gmail.com" title="Email" className="text-secondary hover:text-primary transition-colors duration-300">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z" /></svg>
+                </a>
+                <a href="https://www.freecodecamp.org/certification/seshu4477/responsive-web-design" target="_blank" title="FreeCodeCamp Certification" className="text-secondary hover:text-primary transition-colors duration-300">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" /></svg>
+                </a>
+                <a href="https://leetcode.com/u/seshu1432/" target="_blank" title="LeetCode" className="text-secondary hover:text-primary transition-colors duration-300 flex items-center">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.956-.207a1.384 1.384 0 0 0-.207-1.953l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382H10.617z" /></svg>
+                </a>
+                <a href="https://www.geeksforgeeks.org/myCourses" target="_blank" title="GeeksforGeeks" className="text-secondary hover:text-primary transition-colors duration-300 flex items-center">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.95 24.004a11.959 11.959 0 0 0 12.05-12.05A11.983 11.983 0 0 0 12.046 0C5.378 0 0 5.378 0 12.004a11.958 11.958 0 0 0 11.95 12ZM14.162 6.556c-2.321 0-4.136 1.398-4.555 3.363v.2h2.247c.395-1.077 1.157-1.875 2.188-1.875 1.436 0 2.593.957 2.833 2.115h3.669c-.399-1.995-2.274-3.803-6.382-3.803Zm-4.28 7.568c2.28 0 4.14-1.398 4.56-3.323v-.16h-2.321c-.394 1.037-1.158 1.835-2.239 1.835-1.437 0-2.593-.957-2.834-2.075h-3.71c.399 1.995 2.274 3.723 6.544 3.723Z" /></svg>
+                </a>
+                <a href="./cert_hackerearth.pdf" target="_blank" title="HackerEarth" className="text-secondary hover:text-primary transition-colors duration-300 flex items-center">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.01 0C5.385 0 .012 5.372.012 11.998c0 6.626 5.373 11.998 11.998 11.998 6.626 0 11.998-5.372 11.998-11.998C24.008 5.372 18.636 0 12.01 0zm6.657 11.411H6.124v3.812h3.256c.224 0 .408.187.408.406v.006a.407.407 0 01-.408.406H6.124v1.679h3.256a.407.407 0 01.408.406v.006c0 .226-.184.408-.408.408H5.643a.407.407 0 01-.408-.408v-2.092H4.293v-.457a.404.404 0 01.406-.407h.537v-4.18H4.293v-.458c0-.226.182-.408.406-.408h.537v2.128zm.406-2.128H6.124c-.224.002-.406-.18-.406-.405v-.006c0-.224.182-.405.406-.405h13.134c.224 0 .406.181.406.405v.006c0 .225-.182.405-.406.405z" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="order-1 md:order-2 fade-in delay-300 relative w-64 md:w-full max-w-sm mx-auto">
+            <div className="border border-borderCore p-2 bg-surface rounded-sm transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl relative z-10">
+              <img src="./profile.png" alt="Attada Seshu" className="w-full aspect-[4/5] object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-700" />
+            </div>
+            <div className="absolute top-4 -right-4 w-full h-full border border-borderCore rounded-sm bg-transparent -z-0"></div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Projects = () => {
+      const ref1 = useScrollReveal();
+      const ref2 = useScrollReveal();
+
+      const projects = [
+        {
+          title: "Shill Bidding Vehicle Data Analysis",
+          date: "Apr 2025",
+          tech: ["Python", "Pandas", "NumPy", "Matplotlib"],
+          desc: [
+            "Analyzed an online auction dataset to classify legitimate versus fraudulent bidding patterns.",
+            "Delivered data loading, cleaning, and exploratory data analysis using Python.",
+            "Designed visualizations (bar charts, histograms, scatter plots) to highlight bidding trends and early behavioral anomalies."
+          ],
+          ref: ref1,
+          link: "https://github.com/venu2365/python.dashboard.git"
+        },
+        {
+          title: "Real Estate Investment Tracker",
+          date: "Apr 2025",
+          tech: ["Python", "Machine Learning", "Data Processing", "ROI Calculation"],
+          desc: [
+            "Engineered a tracker for users to rigorously analyze and compare property investment viability.",
+            "Built data pipelines to capture and dynamically process price, location, returns, and risk factors.",
+            "Deployed a predictive system classifying profitable properties, featuring direct user inputs and visual outputs."
+          ],
+          ref: ref2,
+          link: "https://github.com/venu2365/real-estate-investment-tracker"
+        }
+      ];
+
+      return (
+        <section id="projects" className="max-w-6xl mx-auto px-6 py-24 border-t border-borderCore">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Projects</h2>
+            <p className="text-secondary">Recent projects and case studies</p>
+          </div>
+          <div className="flex flex-col gap-8">
+            {projects.map((proj, i) => (
+              <div key={i} ref={proj.ref} className="group flex flex-col md:flex-row items-stretch transform transition-all duration-700 opacity-0 translate-y-12 border border-borderCore bg-surface rounded-sm overflow-hidden hover:border-secondary transition-colors">
+                <div className="md:w-1/3 p-8 border-b md:border-b-0 md:border-r border-borderCore bg-background/50 h-auto">
+                  <p className="text-xs text-secondary mb-3 font-mono tracking-widest uppercase">{proj.date}</p>
+                  <h3 className="text-xl font-bold text-primary mb-6 leading-snug">{proj.title}</h3>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {proj.tech.map((t, j) => (
+                      <span key={j} className="text-xs px-2 py-1.5 border border-borderCore text-secondary rounded-sm bg-background block">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="md:w-2/3 p-8 flex flex-col justify-center">
+                  <ul className="space-y-4">
+                    {proj.desc.map((bullet, j) => (
+                      <li key={j} className="flex gap-4 text-secondary text-sm leading-relaxed">
+                        <span className="text-borderCore font-mono mt-0.5">0{j + 1}</span> {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={proj.link} target="_blank" className="inline-flex items-center gap-2 mt-8 text-primary text-sm font-semibold hover:underline">
+                    View Repository <span>→</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    };
+
+    const Skills = () => {
+      const ref = useScrollReveal();
+      const categories = [
+        {
+          title: "Languages",
+          items: [
+            { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+            { name: "SQL", icon: "https://img.icons8.com/color/48/sql.png" },
+            { name: "C++", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" },
+            { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" }
+          ]
+        },
+        {
+          title: "Libraries",
+          items: [
+            { name: "Pandas", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" },
+            { name: "NumPy", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" },
+            { name: "Matplotlib", icon: "https://img.icons8.com/color/48/line-chart.png" },
+            { name: "Seaborn", icon: "https://img.icons8.com/color/48/bar-chart.png" },
+            { name: "Scikit-Learn", icon: "https://img.icons8.com/color/48/artificial-intelligence.png" }
+          ]
+        },
+        {
+          title: "Tools",
+          items: [
+            { name: "Power BI", icon: "https://img.icons8.com/color/48/power-bi.png" },
+            { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
+            { name: "Jupyter NoteBook", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" },
+            { name: "Excel", icon: "https://img.icons8.com/color/48/microsoft-excel-2019--v1.png" },
+            { name: "Power Pivot", icon: "https://img.icons8.com/color/48/database.png" }
+          ]
+        }
+      ];
+
+      return (
+        <section id="skills" ref={ref} className="max-w-6xl mx-auto px-6 py-24 border-t border-borderCore transform transition-all duration-1000 opacity-0 translate-y-12">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Skills</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {categories.map((cat, i) => (
+              <div key={i} className="bg-surface p-8 border border-borderCore rounded-sm">
+                <h3 className="text-xs tracking-widest text-secondary mb-6 font-semibold uppercase">{cat.title}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {cat.items.map((item, j) => (
+                    <span key={j} className="flex items-center gap-2 px-3 py-1.5 border border-borderCore rounded-sm text-primary text-sm bg-background hover:border-borderCore/80 transition-colors cursor-default">
+                      <img src={item.icon} alt={item.name} className="w-4 h-4 object-contain" />
+                      {item.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    };
+
+    const AboutMe = () => {
+      const ref = useScrollReveal();
+      return (
+        <section id="about" ref={ref} className="max-w-6xl mx-auto px-6 py-24 border-t border-borderCore transform transition-all duration-1000 opacity-0 translate-y-12">
+          <div className="grid md:grid-cols-12 gap-12 items-center">
+            <div className="md:col-span-7 flex flex-col gap-6">
+              <div>
+                <span className="text-brand text-xs font-bold tracking-widest uppercase mb-2 block">About Me</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+                  Passionate About <span className="text-brand">Data &amp; Development</span>
+                </h2>
+              </div>
+              <p className="text-secondary text-lg leading-relaxed">
+                I am a dedicated Computer Science and Engineering student at <strong className="text-brand font-semibold">Lovely Professional University</strong>, Phagwara, with a strong foundation in Data Analytics, Python programming, and UI/UX Design.
+              </p>
+              <p className="text-secondary text-lg leading-relaxed">
+                I enjoy building data-driven systems that solve real-world problems and continuously improving my problem-solving skills through projects, coding challenges, and hands-on training.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4 mt-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-brand text-background flex items-center justify-center text-sm font-bold">✓</div>
+                  <span className="text-primary font-bold">Data Analytics</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-brand text-background flex items-center justify-center text-sm font-bold">✓</div>
+                  <span className="text-primary font-bold">Problem Solving</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-brand text-background flex items-center justify-center text-sm font-bold">✓</div>
+                  <span className="text-primary font-bold">Python Development</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-brand text-background flex items-center justify-center text-sm font-bold">✓</div>
+                  <span className="text-primary font-bold">UI/UX Design</span>
+                </div>
+              </div>
+            </div>
+            <div className="md:col-span-5 mt-8 md:mt-0 px-4 md:px-0">
+              {/* Feature hidden:
+              <div className="relative w-full max-w-xs mx-auto md:ml-auto">
+                <div className="border border-borderCore p-2 bg-surface rounded-sm relative z-10 shadow-2xl">
+                  <img src="./profile.png" alt="Attada Seshu" className="w-full aspect-square object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-700" />
+                </div>
+                <div className="absolute top-4 -right-4 w-full h-full border-2 border-brand rounded-sm bg-transparent -z-0"></div>
+              </div>
+              */}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Training = () => {
+      const ref = useScrollReveal();
+      return (
+        <section id="training" ref={ref} className="max-w-6xl mx-auto px-6 py-24 border-t border-borderCore transform transition-all duration-1000 opacity-0 translate-y-12">
+          <div className="grid md:grid-cols-12 gap-12">
+            <div className="md:col-span-4">
+              <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Professional Training</h2>
+            </div>
+            <div className="md:col-span-8 flex flex-col gap-8">
+              <div className="border border-borderCore p-8 bg-surface rounded-sm">
+                <div className="flex justify-between items-start mb-2">
+                  <h4 className="text-lg text-primary font-semibold">Machine Learning & EDA Enhancement</h4>
+                  <span className="text-xs font-mono text-borderCore">Jun '25 – Jul '25</span>
+                </div>
+                <ul className="text-secondary space-y-3 text-sm mt-6">
+                  <li className="flex gap-3"><span className="text-borderCore">-</span> Performed Exploratory Data Analysis reducing preprocessing time by 20%.</li>
+                  <li className="flex gap-3"><span className="text-borderCore">-</span> Evaluated ML models (Linear Regression, KNN, SVM, Decision Trees, K-Means) increasing predictive accuracy by 15%.</li>
+                  <li className="flex gap-3"><span className="text-borderCore">-</span> Applied advanced feature engineering techniques boosting model performance and stability by 25%.</li>
+                </ul>
+                <a href="./cert_hackerearth.pdf" target="_blank" className="inline-flex items-center gap-2 mt-8 text-primary text-sm font-semibold hover:underline">
+                  View Certificate <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Education = () => {
+      const ref1 = useScrollReveal();
+      const ref2 = useScrollReveal();
+      const ref3 = useScrollReveal();
+
+      const educationData = [
+        {
+          date: "Aug '23 - Present",
+          title: "Lovely Professional University",
+          tags: ["Phagwara, Punjab"],
+          desc: [
+            "Bachelor of Technology - Computer Science and Engineering.",
+            "Overall execution and academic performance resulting in a CGPA of 6.00."
+          ],
+          ref: ref1
+        },
+        {
+          date: "Jun '21 - Apr '23",
+          title: "Narayana Junior College",
+          tags: ["Visakhapatnam, Andhra Pradesh"],
+          desc: [
+            "Intermediate education with a focus on core sciences.",
+            "Achieved an outstanding academic percentage of 90%."
+          ],
+          ref: ref2
+        },
+        {
+          date: "Jun '20 - Apr '21",
+          title: "Narayana High School",
+          tags: ["Visakhapatnam, Andhra Pradesh"],
+          desc: [
+            "Completed secondary school (Matriculation).",
+            "Achieved a high academic percentage of 90%."
+          ],
+          ref: ref3
+        }
+      ];
+
+      return (
+        <section id="education" className="max-w-6xl mx-auto px-6 py-24 border-t border-borderCore">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Education</h2>
+            <p className="text-secondary">Academic background and qualifications</p>
+          </div>
+          <div className="flex flex-col gap-8">
+            {educationData.map((edu, i) => (
+              <div key={i} ref={edu.ref} className="group flex flex-col md:flex-row items-stretch transform transition-all duration-700 opacity-0 translate-y-12 border border-borderCore bg-surface rounded-sm overflow-hidden hover:border-secondary transition-colors">
+                <div className="md:w-1/3 p-8 border-b md:border-b-0 md:border-r border-borderCore bg-background/50 h-auto">
+                  <p className="text-xs text-secondary mb-3 font-mono tracking-widest uppercase">{edu.date}</p>
+                  <h3 className="text-xl font-bold text-primary mb-6 leading-snug">{edu.title}</h3>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {edu.tags.map((t, j) => (
+                      <span key={j} className="text-xs px-2 py-1.5 border border-borderCore text-secondary rounded-sm bg-background block">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="md:w-2/3 p-8 flex flex-col justify-center">
+                  <ul className="space-y-4">
+                    {edu.desc.map((bullet, j) => (
+                      <li key={j} className="flex gap-4 text-secondary text-sm leading-relaxed">
+                        <span className="text-borderCore font-mono mt-0.5">0{j + 1}</span> {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    };
+
+    const Certificates = () => {
+      const ref = useScrollReveal();
+      const certs = [
+        {
+          title: "ChatGPT, Generative AI & LLM",
+          issuer: "Infosys",
+          date: "Aug '25",
+          image: "./profile1.png",
+          link: "./cert_chatgpt.pdf",
+          description: "Completed comprehensive training on prompt engineering, generative models, and large language models (LLMs) to build modern AI solutions."
+        },
+        {
+          title: "Language Principle & Automata",
+          issuer: "Infosys",
+          date: "Aug '25",
+          image: "./profile2.png",
+          link: "./cert_automata.pdf",
+          description: "Studied the core principles of automata theory, regular languages, context-free grammars, and compiler design."
+        },
+        {
+          title: "Cloud Computing",
+          issuer: "NPTEL",
+          date: "Apr '25",
+          image: "./profile3.png",
+          link: "./cert_cloud.pdf",
+          description: "Earned certification in cloud architecture, exploring distributed fault-tolerant systems, virtualization, and modern deployment models."
+        },
+        {
+          title: "Responsive Web Design",
+          issuer: "FreeCode Camp",
+          date: "Oct '23",
+          image: "./profile4.png",
+          link: "https://www.freecodecamp.org/certification/seshu4477/responsive-web-design",
+          description: "Mastered responsive design principles using HTML5, CSS3, Flexbox, and CSS Grid to build layouts that look stunning on any device."
+        }
+      ];
+
+      return (
+        <section id="certificates" ref={ref} className="max-w-6xl mx-auto px-6 py-24 border-t border-borderCore transform transition-all duration-1000 opacity-0 translate-y-12">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Certifications & Credentials</h2>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            {certs.map((cert, i) => (
+              <div key={i} className="bg-surface/60 backdrop-blur-md border border-borderCore rounded-lg overflow-hidden flex flex-col md:flex-row group transition-all hover:border-brand/40">
+
+                {/* Image Section with Overlay */}
+                <div className="relative md:w-1/3 h-48 md:h-auto overflow-hidden bg-background">
+                  <img src={cert.image} alt={cert.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  {/* View Certificate Button Overlay */}
+                  <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                    <a href={cert.link} target="_blank" rel="noopener noreferrer" className="px-6 py-2 border-2 text-primary border-primary rounded-full font-bold tracking-widest text-sm hover:bg-primary hover:text-background transition-colors shadow-xl">
+                      VIEW CERTIFICATE
+                    </a>
+                  </div>
+                </div>
+
+                {/* Content Section */}
+                <div className="p-8 md:w-2/3 flex flex-col justify-center">
+                  <h3 className="text-2xl font-bold text-primary mb-3 leading-tight">{cert.title}</h3>
+                  <p className="text-brand text-sm font-semibold mb-4">Issued by {cert.issuer}</p>
+
+                  <p className="text-secondary text-sm md:text-base leading-relaxed mb-6">
+                    {cert.description}
+                  </p>
+
+                  <div className="mt-auto">
+                    <p className="text-sm font-semibold text-primary">
+                      Date Issued: <span className="text-secondary font-normal">{cert.date}</span>
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    };
+
+    const Footer = () => {
+      const ref = useScrollReveal();
+      return (
+        <footer id="contact" ref={ref} className="border-t border-borderCore bg-surface pt-24 pb-12 px-6 transform transition-all duration-1000 opacity-0 translate-y-12">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 mb-24">
+            <div>
+              <h2 className="text-4xl md:text-6xl font-bold text-primary mb-6 tracking-tight">Get in touch.</h2>
+              <p className="text-secondary mb-8 text-lg">
+                Available for data analysis and machine learning roles. Let's discuss how my skills can contribute to your team.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <a href="mailto:venuattada3@gmail.com" className="px-6 py-3 bg-primary text-background font-semibold rounded-sm hover:-translate-y-0.5 transition-transform duration-300">
+                  venuattada3@gmail.com
+                </a>
+                <a href="Attada_Seshu_Resume.pdf" download className="px-6 py-3 border border-borderCore text-primary font-semibold rounded-sm hover:bg-background transition-colors duration-300 flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  Download Resume
+                </a>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:pt-4">
+              <div className="flex flex-col gap-3">
+                <span className="text-xs text-secondary font-semibold uppercase tracking-widest mb-1">Socials</span>
+                <a href="https://www.linkedin.com/in/seshu-attada/" target="_blank" className="text-sm text-primary font-medium hover:underline transition-colors duration-300">LinkedIn</a>
+                <a href="https://github.com/venu2365" target="_blank" className="text-sm text-primary font-medium hover:underline transition-colors duration-300">GitHub</a>
+                <a href="https://www.freecodecamp.org/certification/seshu4477/responsive-web-design" target="_blank" className="text-sm text-primary font-medium hover:underline transition-colors duration-300">FreeCodeCamp</a>
+                <a href="https://leetcode.com/u/seshu1432/" target="_blank" className="text-sm text-primary font-medium hover:underline transition-colors duration-300">LeetCode</a>
+                <a href="https://www.geeksforgeeks.org/myCourses" target="_blank" className="text-sm text-primary font-medium hover:underline transition-colors duration-300">GeeksforGeeks</a>
+                <a href="./cert_hackerearth.pdf" target="_blank" className="text-sm text-primary font-medium hover:underline transition-colors duration-300">HackerEarth</a>
+              </div>
+              <div className="flex flex-col gap-3">
+                <span className="text-xs text-secondary font-semibold uppercase tracking-widest mb-1">Direct</span>
+                <span className="text-sm text-primary font-medium">+91-8885495655</span>
+              </div>
+            </div>
+          </div>
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-secondary border-t border-borderCore pt-8">
+            <p>&copy; {new Date().getFullYear()} Attada Seshu.</p>
+            <p className="mt-2 md:mt-0 font-mono">React / Tailwind / CDN</p>
+          </div>
+        </footer>
+      );
+    };
+
+    const App = () => {
+      useEffect(() => {
+        if (typeof Lenis !== 'undefined') {
+          // Using optimal default settings without heavy easing logic to prevent stutter
+          const lenis = new Lenis({
+            lerp: 0.1, // Gives a crisp, responsive feel
+            smoothWheel: true,
+            wheelMultiplier: 1.2
+          });
+
+          // Intercept anchor clicks to use Lenis smooth scrolling perfectly
+          const handleAnchorClick = (e) => {
+            const targetId = e.currentTarget.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+              e.preventDefault();
+              if (targetId === '#') {
+                // Scroll to top
+                lenis.scrollTo(0, { duration: 1.2 });
+              } else {
+                // Scroll to ID with an offset for the fixed navbar
+                lenis.scrollTo(targetId, { offset: -100, duration: 1.2 });
+              }
+            }
+          };
+
+          const anchors = document.querySelectorAll('a[href^="#"]');
+          anchors.forEach(anchor => anchor.addEventListener('click', handleAnchorClick));
+
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+
+          requestAnimationFrame(raf);
+
+          return () => {
+            anchors.forEach(a => a.removeEventListener('click', handleAnchorClick));
+            lenis.destroy();
+          };
+        }
+      }, []);
+
+      return (
+        <div className="font-sans antialiased bg-background text-primary selection:bg-primary selection:text-background min-h-screen">
+          <Navbar />
+          <Hero />
+          <AboutMe />
+          <Skills />
+          <Projects />
+          <Training />
+          <Education />
+          <Certificates />
+          <Footer />
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+
+</html>
